@@ -16,26 +16,7 @@ enum AppTheme {
     static let neonCardStroke = Color(red: 0.00, green: 0.90, blue: 1.00).opacity(0.30)
 
     static var neonBackground: some View {
-        ZStack {
-            LinearGradient(
-                colors: [neonBgTop, neonBgMid, neonBgBottom],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            RadialGradient(
-                colors: [neonGlow.opacity(0.22), Color.clear],
-                center: .topTrailing,
-                startRadius: 20,
-                endRadius: 340
-            )
-            RadialGradient(
-                colors: [Color(red: 0.00, green: 0.96, blue: 0.78).opacity(0.14), Color.clear],
-                center: .bottomLeading,
-                startRadius: 10,
-                endRadius: 320
-            )
-        }
-        .ignoresSafeArea()
+        NeonBackgroundView()
     }
 
     static let pageBackground = Color(uiColor: .systemBackground)
@@ -52,6 +33,40 @@ enum AppTheme {
     static let contentCardCornerRadius: CGFloat = 20
     static let contentCardInset: CGFloat = 16
     static let contentCardPadding: CGFloat = 16
+}
+
+struct NeonBackgroundView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var pulse = false
+
+    var body: some View {
+        ZStack {
+            LinearGradient(
+                colors: [AppTheme.neonBgTop, AppTheme.neonBgMid, AppTheme.neonBgBottom],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            RadialGradient(
+                colors: [AppTheme.neonGlow.opacity(pulse ? 0.30 : 0.16), Color.clear],
+                center: pulse ? UnitPoint(x: 0.92, y: 0.08) : UnitPoint(x: 0.78, y: 0.18),
+                startRadius: 16,
+                endRadius: 360
+            )
+            RadialGradient(
+                colors: [Color(red: 0.00, green: 0.96, blue: 0.78).opacity(pulse ? 0.22 : 0.10), Color.clear],
+                center: pulse ? UnitPoint(x: 0.10, y: 0.92) : UnitPoint(x: 0.22, y: 0.80),
+                startRadius: 12,
+                endRadius: 340
+            )
+        }
+        .ignoresSafeArea()
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 4.2).repeatForever(autoreverses: true)) {
+                pulse = true
+            }
+        }
+    }
 }
 
 struct AppCardBorder: View {

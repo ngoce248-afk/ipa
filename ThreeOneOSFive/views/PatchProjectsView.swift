@@ -826,6 +826,7 @@ struct PatchProjectsView: View {
     @AppStorage(FeatureVisibility.cleanerStorageKey) private var cleanerEnabled = true
     @State private var showCreate = false
     @State private var showImporter = false
+    @State private var pendingImportURL: URL?
     @State private var showWallpaperImporter = false
     @State private var showCleaner = false
     @State private var showSearch = false
@@ -1013,18 +1014,23 @@ struct PatchProjectsView: View {
                     )
                 }
             }
-            .sheet(isPresented: $showImporter) {
+            .sheet(isPresented: $showImporter, onDismiss: {
+                guard let url = pendingImportURL else { return }
+                pendingImportURL = nil
+                store.importPackage(at: url)
+            }) {
                 FileDocumentPicker(
                     allowedContentTypes: PatchPackagePickerPolicy.allowedContentTypes,
                     copiesSelectedDocument: PatchPackagePickerPolicy.copiesSelectedDocument,
                     allowsMultipleSelection: false,
                     onSelection: { result in
-                        showImporter = false
                         if case .success(let urls) = result, let url = urls.first {
-                            store.importPackage(at: url)
+                            pendingImportURL = url
                         }
+                        showImporter = false
                     },
                     onCancel: {
+                        pendingImportURL = nil
                         showImporter = false
                     }
                 )
@@ -1629,11 +1635,12 @@ struct PatchUnlockView: View {
     @ObservedObject var store: PatchProjectStore
     let request: PatchPasswordRequest
     @State private var password = ""
+    @State private var showPassword = false
 
     var body: some View {
         NavigationStack {
             ZStack {
-                PatchNeonBackground()
+                AppTheme.neonBackground
 
                 VStack(spacing: 18) {
                     PatchNeonHeroCard(
@@ -1641,34 +1648,68 @@ struct PatchUnlockView: View {
                         subtitle: request.origin.map {
                             language.text("patch.password_repo_contact", $0.repositoryName)
                         } ?? language.text("patch.password_once_message"),
-                        statusBadge: "LOCK",
+                        statusBadge: "KEY",
                         activeCountText: "SECURE",
                         codeBadge: "PASS"
                     )
 
                     VStack(alignment: .leading, spacing: 10) {
-                        SecureField(
-                            "",
-                            text: $password,
-                            prompt: Text(language.text("patch.password"))
-                                .foregroundColor(PatchNeonPalette.textMuted)
-                        )
-                        .textContentType(.password)
-                        .submitLabel(.done)
-                        .foregroundStyle(.white)
-                        .onSubmit(unlock)
-                        .onChange(of: password) { _ in
-                            store.clearUnlockError()
+                        HStack(spacing: 8) {
+                            Group {
+                                if showPassword {
+                                    TextField(
+                                        "",
+                                        text: $password,
+                                        prompt: Text(language.text("patch.password"))
+                                            .foregroundColor(PatchNeonPalette.textMuted)
+                                    )
+                                } else {
+                                    SecureField(
+                                        "",
+                                        text: $password,
+                                        prompt: Text(language.text("patch.password"))
+                                            .foregroundColor(PatchNeonPalette.textMuted)
+                                    )
+                                }
+                            }
+                            .textContentType(.password)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .submitLabel(.done)
+                            .foregroundStyle(.white)
+                            .onSubmit(unlock)
+                            .onChange(of: password) { _ in
+                                store.clearUnlockError()
+                            }
+
+                            Button {
+                                showPassword.toggle()
+                            } label: {
+                                Image(systemName: showPassword ? "eye.slash.fill" : "eye.fill")
+                                    .foregroundStyle(AppTheme.accent)
+                            }
+                            .buttonStyle(.plain)
+
+                            Button {
+                                if let pasted = UIPasteboard.general.string {
+                                    password = pasted.trimmingCharacters(in: .whitespacesAndNewlines)
+                                    store.clearUnlockError()
+                                }
+                            } label: {
+                                Image(systemName: "doc.on.clipboard")
+                                    .foregroundStyle(AppTheme.accent)
+                            }
+                            .buttonStyle(.plain)
                         }
                         .padding(.horizontal, 14)
-                        .frame(height: 46)
+                        .frame(height: 48)
                         .background(
                             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                .fill(PatchNeonPalette.cardFill)
+                                .fill(AppTheme.neonCardFill)
                         )
                         .overlay(
                             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                .strokeBorder(PatchNeonPalette.cardStrokeActive, lineWidth: 1)
+                                .strokeBorder(AppTheme.accent.opacity(0.65), lineWidth: 1.2)
                         )
 
                         if let errorKey = store.unlockErrorKey {
@@ -1681,21 +1722,21 @@ struct PatchUnlockView: View {
                     Button(action: unlock) {
                         Text(language.text("patch.unlock").uppercased())
                             .font(.system(size: 15, weight: .heavy))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(.black)
                             .frame(maxWidth: .infinity)
                             .frame(height: 48)
                             .background(
                                 LinearGradient(
                                     colors: [
-                                        PatchNeonPalette.pillActiveStart,
-                                        PatchNeonPalette.pillActiveEnd
+                                        AppTheme.accent,
+                                        Color(red: 0.00, green: 0.96, blue: 0.78)
                                     ],
                                     startPoint: .leading,
                                     endPoint: .trailing
                                 ),
                                 in: RoundedRectangle(cornerRadius: 16, style: .continuous)
                             )
-                            .shadow(color: PatchNeonPalette.glowPrimary.opacity(0.5), radius: 10)
+                            .shadow(color: AppTheme.accent.opacity(0.55), radius: 12)
                     }
                     .buttonStyle(.plain)
                     .disabled(password.isEmpty || store.isBusy)
@@ -1710,7 +1751,7 @@ struct PatchUnlockView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(language.text("common.cancel")) { dismiss() }
-                        .foregroundStyle(PatchNeonPalette.textSecondary)
+                        .foregroundStyle(AppTheme.accent)
                 }
             }
             .preferredColorScheme(.dark)
@@ -1724,12 +1765,20 @@ struct PatchUnlockView: View {
 }
 
 private struct PatchStorePresentationModifier: ViewModifier {
+    @Environment(\.appLanguage) private var language
     @ObservedObject var store: PatchProjectStore
 
     func body(content: Content) -> some View {
         content
             .sheet(item: $store.passwordRequest, onDismiss: store.cancelUnlock) { request in
                 PatchUnlockView(store: store, request: request)
+            }
+            .alert(item: $store.alert) { alert in
+                Alert(
+                    title: Text(language.text(alert.titleKey)),
+                    message: Text(alert.message(language: language)),
+                    dismissButton: .default(Text(language.text("common.ok")))
+                )
             }
     }
 }

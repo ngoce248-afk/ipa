@@ -5,6 +5,7 @@ struct RepositoryHomeView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @EnvironmentObject private var store: PackageRepositoryStore
     @State private var feed: [RepositoryPackageRecord] = []
+    @State private var logoGlow = false
 
     let onOpenSettings: () -> Void
     let onOpenLogs: () -> Void
@@ -71,9 +72,10 @@ struct RepositoryHomeView: View {
             AppLogo(size: 52)
                 .overlay(
                     RoundedRectangle(cornerRadius: 52 * 0.22, style: .continuous)
-                        .strokeBorder(AppTheme.accent.opacity(0.65), lineWidth: 1.2)
+                        .strokeBorder(AppTheme.accent.opacity(logoGlow ? 0.95 : 0.50), lineWidth: 1.4)
                 )
-                .shadow(color: AppTheme.accent.opacity(0.45), radius: 10, x: 0, y: 0)
+                .shadow(color: AppTheme.accent.opacity(logoGlow ? 0.70 : 0.30), radius: logoGlow ? 16 : 8, x: 0, y: 0)
+                .scaleEffect(logoGlow ? 1.03 : 1.0)
 
             VStack(alignment: .leading, spacing: 3) {
                 Text("oii_bakhi")
@@ -96,6 +98,11 @@ struct RepositoryHomeView: View {
         )
         .overlay {
             AppCardBorder()
+        }
+        .onAppear {
+            withAnimation(.easeInOut(duration: 2.2).repeatForever(autoreverses: true)) {
+                logoGlow = true
+            }
         }
     }
 
