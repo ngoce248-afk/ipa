@@ -18,6 +18,7 @@ struct RepositorySourcesView: View {
                     Section {
                         emptyState
                     }
+                    .listRowBackground(AppTheme.neonCardFill)
                 } else {
                     Section {
                         ForEach(store.sources) { source in
@@ -41,9 +42,12 @@ struct RepositorySourcesView: View {
                             }
                         }
                     }
+                    .listRowBackground(AppTheme.neonCardFill)
                 }
             }
             .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+            .background(AppTheme.neonBackground)
             .navigationTitle(language.text("repository.sources"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

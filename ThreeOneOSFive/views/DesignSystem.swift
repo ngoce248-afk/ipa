@@ -4,10 +4,40 @@ enum AppTheme {
     static let accent = Color(
         uiColor: UIColor { traits in
             traits.userInterfaceStyle == .dark
-                ? UIColor(red: 1.00, green: 0.64, blue: 0.42, alpha: 1.00)
-                : UIColor(red: 0.85, green: 0.42, blue: 0.20, alpha: 1.00)
+                ? UIColor(red: 0.00, green: 0.90, blue: 1.00, alpha: 1.00)
+                : UIColor(red: 0.00, green: 0.71, blue: 0.85, alpha: 1.00)
         }
     )
+    static let neonBgTop = Color(red: 0.01, green: 0.07, blue: 0.14)
+    static let neonBgMid = Color(red: 0.02, green: 0.16, blue: 0.28)
+    static let neonBgBottom = Color(red: 0.01, green: 0.05, blue: 0.11)
+    static let neonGlow = Color(red: 0.00, green: 0.88, blue: 1.00)
+    static let neonCardFill = Color(red: 0.04, green: 0.14, blue: 0.24).opacity(0.78)
+    static let neonCardStroke = Color(red: 0.00, green: 0.90, blue: 1.00).opacity(0.30)
+
+    static var neonBackground: some View {
+        ZStack {
+            LinearGradient(
+                colors: [neonBgTop, neonBgMid, neonBgBottom],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            RadialGradient(
+                colors: [neonGlow.opacity(0.22), Color.clear],
+                center: .topTrailing,
+                startRadius: 20,
+                endRadius: 340
+            )
+            RadialGradient(
+                colors: [Color(red: 0.00, green: 0.96, blue: 0.78).opacity(0.14), Color.clear],
+                center: .bottomLeading,
+                startRadius: 10,
+                endRadius: 320
+            )
+        }
+        .ignoresSafeArea()
+    }
+
     static let pageBackground = Color(uiColor: .systemBackground)
     static let consoleBackground = Color(uiColor: .secondarySystemBackground)
     static let pageInset: CGFloat = 16
@@ -31,8 +61,8 @@ struct AppCardBorder: View {
             style: .continuous
         )
         .strokeBorder(
-            Color(uiColor: .separator).opacity(0.22),
-            lineWidth: 0.5
+            AppTheme.neonCardStroke,
+            lineWidth: 0.8
         )
         .accessibilityHidden(true)
     }

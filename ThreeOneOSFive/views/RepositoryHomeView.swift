@@ -13,6 +13,8 @@ struct RepositoryHomeView: View {
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 28) {
+                    brandHeader
+
                     if feed.isEmpty {
                         emptyContent
                     } else {
@@ -27,14 +29,22 @@ struct RepositoryHomeView: View {
                 .padding(.top, 16)
                 .padding(.bottom, 32)
             }
-            .background(Color(uiColor: .systemGroupedBackground))
+            .background(AppTheme.neonBackground)
             .refreshable {
                 await store.refreshAllAndWait()
                 rebuildFeed()
             }
-            .navigationTitle("3105")
+            .navigationTitle("oii_bakhi")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    HStack(spacing: 8) {
+                        AppLogo(size: 26)
+                        Text("oii_bakhi")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(AppTheme.accent)
+                    }
+                }
                 AppUtilityToolbar(
                     language: language,
                     onOpenSettings: onOpenSettings,
@@ -53,6 +63,39 @@ struct RepositoryHomeView: View {
             .onChange(of: store.packages) { _ in
                 rebuildFeed()
             }
+        }
+    }
+
+    private var brandHeader: some View {
+        HStack(spacing: 14) {
+            AppLogo(size: 52)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 52 * 0.22, style: .continuous)
+                        .strokeBorder(AppTheme.accent.opacity(0.65), lineWidth: 1.2)
+                )
+                .shadow(color: AppTheme.accent.opacity(0.45), radius: 10, x: 0, y: 0)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("oii_bakhi")
+                    .font(.title2.weight(.bold))
+                    .foregroundStyle(.white)
+                Text("2.0 • Neon Edition")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(AppTheme.accent)
+            }
+
+            Spacer()
+        }
+        .padding(AppTheme.contentCardPadding)
+        .background(
+            AppTheme.neonCardFill,
+            in: RoundedRectangle(
+                cornerRadius: AppTheme.contentCardCornerRadius,
+                style: .continuous
+            )
+        )
+        .overlay {
+            AppCardBorder()
         }
     }
 
@@ -130,7 +173,7 @@ struct RepositoryHomeView: View {
                     }
                 }
                 .background(
-                    Color(uiColor: .systemBackground),
+                    AppTheme.neonCardFill,
                     in: RoundedRectangle(
                         cornerRadius: AppTheme.contentCardCornerRadius,
                         style: .continuous
@@ -146,7 +189,7 @@ struct RepositoryHomeView: View {
     private func sectionHeader(_ key: String) -> some View {
         Text(language.text(key))
             .font(.title3.weight(.bold))
-            .foregroundStyle(.primary)
+            .foregroundStyle(AppTheme.accent)
             .textCase(nil)
     }
 
@@ -170,7 +213,7 @@ struct RepositoryHomeView: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 48)
         .background(
-            Color(uiColor: .systemBackground),
+            AppTheme.neonCardFill,
             in: RoundedRectangle(
                 cornerRadius: AppTheme.contentCardCornerRadius,
                 style: .continuous
@@ -235,6 +278,7 @@ struct RepositoryNewView: View {
                     Section {
                         emptyState
                     }
+                    .listRowBackground(AppTheme.neonCardFill)
                 } else {
                     Section {
                         ForEach(packages) { record in
@@ -243,9 +287,12 @@ struct RepositoryNewView: View {
                             }
                         }
                     }
+                    .listRowBackground(AppTheme.neonCardFill)
                 }
             }
             .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+            .background(AppTheme.neonBackground)
             .navigationTitle(language.text("tab.new"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -373,9 +420,11 @@ struct RepositorySearchView: View {
                     if query.isEmpty {
                         searchPrompt
                             .listRowSeparator(.hidden)
+                            .listRowBackground(AppTheme.neonCardFill)
                     } else if results.isEmpty {
                         searchEmpty
                             .listRowSeparator(.hidden)
+                            .listRowBackground(AppTheme.neonCardFill)
                     } else {
                         Section(language.text(
                             "repository.search_results",
@@ -387,9 +436,12 @@ struct RepositorySearchView: View {
                                 }
                             }
                         }
+                        .listRowBackground(AppTheme.neonCardFill)
                     }
                 }
                 .listStyle(.insetGrouped)
+                .scrollContentBackground(.hidden)
+                .background(AppTheme.neonBackground)
                 .scrollDismissesKeyboard(.interactively)
                 .refreshable {
                     await store.refreshAllAndWait()
