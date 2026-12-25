@@ -1,0 +1,62 @@
+name: Build Unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          xcodebuild -version
+          ls -d /Applications/Xcode*.app
+
+      - name: Locate Xcode project
+        id: proj
+        run: |
+          PROJ_PATH=$(find . -maxdepth 3 -name "ThreeOneOSFive.xcodeproj" | head -n 1)
+          if [ -z "$PROJ_PATH" ]; then
+            echo "ERROR: ThreeOneOSFive.xcodeproj not found"
+            exit 1
+          fi
+          PROJ_DIR=$(dirname "$PROJ_PATH")
+          echo "proj_dir=$PROJ_DIR" >> "$GITHUB_OUTPUT"
+          echo "proj_path=$PROJ_PATH" >> "$GITHUB_OUTPUT"
+          echo "Found project at $PROJ_PATH"
+
+      - name: Build 3105 (Release, unsigned)
+        working-directory: ${{ steps.proj.outputs.proj_dir }}
+        run: |
+          xcodebuild -project ThreeOneOSFive.xcodeproj \
+            -target 3105 \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CONFIGURATION_BUILD_DIR="$(pwd)/build/Release-iphoneos" \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package IPA
+        working-directory: ${{ steps.proj.outputs.proj_dir }}
+        run: |
+          rm -rf Payload 3105-2.0-neon-unsigned.ipa
+          mkdir -p Payload
+          cp -r build/Release-iphoneos/3105.app Payload/
+          zip -r 3105-2.0-neon-unsigned.ipa Payload
+          rm -rf Payload
+          ls -lh 3105-2.0-neon-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3105-2.0-neon-unsigned-ipa
+          path: ${{ steps.proj.outputs.proj_dir }}/3105-2.0-neon-unsigned.ipa
+          retention-days: 14
