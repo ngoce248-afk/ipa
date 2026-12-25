@@ -13,37 +13,37 @@ private enum WallpaperPackagePickerPolicy {
     static let allowedContentTypes: [UTType] = [packageType, .data]
 }
 
-// MARK: - Neon Purple Patch Theme
+// MARK: - Neon Cyan/Blue Patch Theme
 
 private enum PatchNeonPalette {
-    static let bgTop = Color(red: 0.09, green: 0.03, blue: 0.18)
-    static let bgMid = Color(red: 0.21, green: 0.07, blue: 0.37)
-    static let bgBottom = Color(red: 0.07, green: 0.02, blue: 0.14)
+    static let bgTop = Color(red: 0.01, green: 0.07, blue: 0.14)
+    static let bgMid = Color(red: 0.02, green: 0.16, blue: 0.28)
+    static let bgBottom = Color(red: 0.01, green: 0.05, blue: 0.11)
 
-    static let glowPrimary = Color(red: 0.56, green: 0.24, blue: 0.98)
-    static let glowMagenta = Color(red: 0.78, green: 0.36, blue: 1.00)
-    static let glowLavender = Color(red: 0.72, green: 0.56, blue: 1.00)
+    static let glowPrimary = Color(red: 0.00, green: 0.88, blue: 1.00)
+    static let glowMagenta = Color(red: 0.00, green: 0.96, blue: 0.78)
+    static let glowLavender = Color(red: 0.35, green: 0.94, blue: 1.00)
 
-    static let cardFill = Color(red: 0.14, green: 0.06, blue: 0.27).opacity(0.76)
-    static let cardFillActive = Color(red: 0.23, green: 0.09, blue: 0.42).opacity(0.86)
-    static let cardStroke = Color(red: 0.66, green: 0.46, blue: 1.00).opacity(0.28)
-    static let cardStrokeActive = Color(red: 0.80, green: 0.48, blue: 1.00).opacity(0.65)
+    static let cardFill = Color(red: 0.04, green: 0.14, blue: 0.24).opacity(0.78)
+    static let cardFillActive = Color(red: 0.05, green: 0.24, blue: 0.36).opacity(0.88)
+    static let cardStroke = Color(red: 0.00, green: 0.90, blue: 1.00).opacity(0.30)
+    static let cardStrokeActive = Color(red: 0.00, green: 0.96, blue: 0.84).opacity(0.70)
 
-    static let iconTileFill = Color(red: 0.28, green: 0.14, blue: 0.48).opacity(0.62)
-    static let iconTileStroke = Color(red: 0.76, green: 0.58, blue: 1.00).opacity(0.32)
+    static let iconTileFill = Color(red: 0.04, green: 0.24, blue: 0.38).opacity(0.66)
+    static let iconTileStroke = Color(red: 0.00, green: 0.92, blue: 1.00).opacity(0.38)
 
     static let textPrimary = Color.white
-    static let textSecondary = Color(red: 0.79, green: 0.71, blue: 0.92)
-    static let textMuted = Color(red: 0.65, green: 0.56, blue: 0.80)
+    static let textSecondary = Color(red: 0.68, green: 0.92, blue: 0.98)
+    static let textMuted = Color(red: 0.48, green: 0.74, blue: 0.84)
 
-    static let safeBg = Color(red: 0.08, green: 0.24, blue: 0.27)
-    static let safeFg = Color(red: 0.25, green: 0.90, blue: 0.72)
+    static let safeBg = Color(red: 0.04, green: 0.24, blue: 0.27)
+    static let safeFg = Color(red: 0.00, green: 0.96, blue: 0.78)
 
     static let warnBg = Color(red: 0.28, green: 0.20, blue: 0.08)
     static let warnFg = Color(red: 0.98, green: 0.78, blue: 0.32)
 
-    static let pillActiveStart = Color(red: 0.60, green: 0.27, blue: 1.00)
-    static let pillActiveEnd = Color(red: 0.82, green: 0.48, blue: 1.00)
+    static let pillActiveStart = Color(red: 0.00, green: 0.78, blue: 0.98)
+    static let pillActiveEnd = Color(red: 0.00, green: 0.96, blue: 0.78)
 
     static let goldDot = Color(red: 0.96, green: 0.82, blue: 0.38)
 }
@@ -100,7 +100,7 @@ private struct PatchNeonBackground: View {
 
             RadialGradient(
                 colors: [
-                    Color(red: 0.40, green: 0.14, blue: 0.82).opacity(0.36),
+                    Color(red: 0.00, green: 0.72, blue: 0.96).opacity(0.32),
                     Color.clear
                 ],
                 center: .leading,
@@ -159,7 +159,7 @@ private struct PatchNeonCircleButton: View {
         Button(action: action) {
             ZStack {
                 Circle()
-                    .fill(Color(red: 0.24, green: 0.11, blue: 0.42).opacity(0.68))
+                    .fill(Color(red: 0.04, green: 0.22, blue: 0.36).opacity(0.72))
                 Circle()
                     .strokeBorder(PatchNeonPalette.glowLavender.opacity(0.34), lineWidth: 1)
                 Image(systemName: systemImage)
@@ -250,8 +250,8 @@ private struct PatchCrystalCluster: View {
                     CGPoint(x: w * 0.24, y: h * 0.96)
                 ],
                 colors: [
-                    Color(red: 0.65, green: 0.36, blue: 1.00),
-                    Color(red: 0.27, green: 0.09, blue: 0.54)
+                    Color(red: 0.00, green: 0.88, blue: 1.00),
+                    Color(red: 0.02, green: 0.28, blue: 0.46)
                 ],
                 start: CGPoint(x: w * 0.22, y: h * 0.30),
                 end: CGPoint(x: w * 0.40, y: h * 0.96)
@@ -266,8 +266,8 @@ private struct PatchCrystalCluster: View {
                     CGPoint(x: w * 0.62, y: h * 0.98)
                 ],
                 colors: [
-                    Color(red: 0.85, green: 0.62, blue: 1.00),
-                    Color(red: 0.34, green: 0.10, blue: 0.62)
+                    Color(red: 0.35, green: 0.96, blue: 1.00),
+                    Color(red: 0.02, green: 0.34, blue: 0.54)
                 ],
                 start: CGPoint(x: w * 0.82, y: h * 0.24),
                 end: CGPoint(x: w * 0.72, y: h * 0.98)
@@ -283,8 +283,8 @@ private struct PatchCrystalCluster: View {
                 ],
                 colors: [
                     Color.white,
-                    Color(red: 0.78, green: 0.52, blue: 1.00),
-                    Color(red: 0.38, green: 0.12, blue: 0.70)
+                    Color(red: 0.20, green: 0.94, blue: 1.00),
+                    Color(red: 0.02, green: 0.40, blue: 0.62)
                 ],
                 start: CGPoint(x: w * 0.48, y: h * 0.06),
                 end: CGPoint(x: w * 0.36, y: h * 0.98)
@@ -299,9 +299,9 @@ private struct PatchCrystalCluster: View {
                     CGPoint(x: w * 0.54, y: h * 0.98)
                 ],
                 colors: [
-                    Color(red: 0.92, green: 0.76, blue: 1.00),
-                    Color(red: 0.45, green: 0.16, blue: 0.78),
-                    Color(red: 0.22, green: 0.05, blue: 0.44)
+                    Color(red: 0.60, green: 0.98, blue: 1.00),
+                    Color(red: 0.00, green: 0.68, blue: 0.82),
+                    Color(red: 0.01, green: 0.22, blue: 0.36)
                 ],
                 start: CGPoint(x: w * 0.55, y: h * 0.08),
                 end: CGPoint(x: w * 0.68, y: h * 0.98)
@@ -316,8 +316,8 @@ private struct PatchCrystalCluster: View {
                     CGPoint(x: w * 0.66, y: h * 0.98)
                 ],
                 colors: [
-                    Color(red: 0.95, green: 0.82, blue: 1.00),
-                    Color(red: 0.52, green: 0.20, blue: 0.90)
+                    Color(red: 0.55, green: 0.98, blue: 0.90),
+                    Color(red: 0.00, green: 0.74, blue: 0.84)
                 ],
                 start: CGPoint(x: w * 0.78, y: h * 0.46),
                 end: CGPoint(x: w * 0.80, y: h * 0.98)
@@ -333,8 +333,8 @@ private struct PatchCrystalCluster: View {
                 ],
                 colors: [
                     Color.white.opacity(0.92),
-                    Color(red: 0.68, green: 0.38, blue: 1.00),
-                    Color(red: 0.28, green: 0.08, blue: 0.54)
+                    Color(red: 0.00, green: 0.90, blue: 0.94),
+                    Color(red: 0.02, green: 0.30, blue: 0.48)
                 ],
                 start: CGPoint(x: w * 0.22, y: h * 0.56),
                 end: CGPoint(x: w * 0.36, y: h * 0.98)
@@ -358,8 +358,8 @@ private struct PatchNeonHeroCard: View {
                 .fill(
                     LinearGradient(
                         colors: [
-                            Color(red: 0.24, green: 0.11, blue: 0.44).opacity(0.84),
-                            Color(red: 0.16, green: 0.07, blue: 0.31).opacity(0.88)
+                            Color(red: 0.03, green: 0.22, blue: 0.36).opacity(0.88),
+                            Color(red: 0.02, green: 0.12, blue: 0.22).opacity(0.92)
                         ],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
@@ -562,7 +562,7 @@ private struct PatchNeonToggle: View {
                                     endPoint: .trailing
                                 )
                             )
-                            : AnyShapeStyle(Color(red: 0.10, green: 0.05, blue: 0.20).opacity(0.85))
+                            : AnyShapeStyle(Color(red: 0.02, green: 0.12, blue: 0.22).opacity(0.88))
                     )
                     .overlay(
                         Capsule()
@@ -760,7 +760,7 @@ private struct PatchNeonBottomBar: View {
         .padding(5)
         .background(
             RoundedRectangle(cornerRadius: 23, style: .continuous)
-                .fill(Color(red: 0.14, green: 0.06, blue: 0.28).opacity(0.92))
+                .fill(Color(red: 0.02, green: 0.14, blue: 0.26).opacity(0.92))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 23, style: .continuous)
@@ -808,7 +808,7 @@ private struct PatchNeonSearchBar: View {
         .frame(height: 40)
         .background(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(Color(red: 0.13, green: 0.05, blue: 0.25).opacity(0.82))
+                .fill(Color(red: 0.02, green: 0.13, blue: 0.24).opacity(0.86))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -826,7 +826,8 @@ struct PatchProjectsView: View {
     @AppStorage(FeatureVisibility.cleanerStorageKey) private var cleanerEnabled = true
     @State private var showCreate = false
     @State private var showImporter = false
-    @State private var pendingImportURL: URL?
+    @State private var pendingImportData: Data?
+    @State private var pendingImportError: PatchPackageError?
     @State private var showWallpaperImporter = false
     @State private var showCleaner = false
     @State private var showSearch = false
@@ -1015,22 +1016,40 @@ struct PatchProjectsView: View {
                 }
             }
             .sheet(isPresented: $showImporter, onDismiss: {
-                guard let url = pendingImportURL else { return }
-                pendingImportURL = nil
-                store.importPackage(at: url)
+                if let error = pendingImportError {
+                    pendingImportError = nil
+                    store.presentImportError(error)
+                    return
+                }
+                guard let data = pendingImportData else { return }
+                pendingImportData = nil
+                _ = store.importPackage(data: data)
             }) {
                 FileDocumentPicker(
                     allowedContentTypes: PatchPackagePickerPolicy.allowedContentTypes,
                     copiesSelectedDocument: PatchPackagePickerPolicy.copiesSelectedDocument,
                     allowsMultipleSelection: false,
                     onSelection: { result in
+                        pendingImportData = nil
+                        pendingImportError = nil
                         if case .success(let urls) = result, let url = urls.first {
-                            pendingImportURL = url
+                            let hasAccess = url.startAccessingSecurityScopedResource()
+                            defer {
+                                if hasAccess { url.stopAccessingSecurityScopedResource() }
+                            }
+                            do {
+                                pendingImportData = try PatchProjectLibrary.readPackage(at: url)
+                            } catch let error as PatchPackageError {
+                                pendingImportError = error
+                            } catch {
+                                pendingImportError = .unsupportedFormat
+                            }
                         }
                         showImporter = false
                     },
                     onCancel: {
-                        pendingImportURL = nil
+                        pendingImportData = nil
+                        pendingImportError = nil
                         showImporter = false
                     }
                 )
@@ -1165,7 +1184,7 @@ struct PatchProjectsView: View {
             } label: {
                 ZStack {
                     Circle()
-                        .fill(Color(red: 0.24, green: 0.11, blue: 0.42).opacity(0.68))
+                        .fill(Color(red: 0.04, green: 0.22, blue: 0.36).opacity(0.72))
                     Circle()
                         .strokeBorder(PatchNeonPalette.glowLavender.opacity(0.34), lineWidth: 1)
                     Image(systemName: "line.3.horizontal")
@@ -1201,7 +1220,7 @@ struct PatchProjectsView: View {
             } label: {
                 ZStack {
                     Circle()
-                        .fill(Color(red: 0.24, green: 0.11, blue: 0.42).opacity(0.68))
+                        .fill(Color(red: 0.04, green: 0.22, blue: 0.36).opacity(0.72))
                     Circle()
                         .strokeBorder(PatchNeonPalette.glowLavender.opacity(0.34), lineWidth: 1)
                     if store.isBusy || isImportingWallpapers {
